@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Year I Stopped Waiting: Two Weeks of Building With AI</title>
+<meta name="description" content="A drum machine, a reverb plugin and a fingerstyle guitar tune — what happened when I stopped treating AI as a chat bot and started treating it as a collaborator.">
+<meta name="author" content="Peter Stevens">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Year I Stopped Waiting: Two Weeks of Building With AI">
+<meta property="og:description" content="A drum machine, a reverb plugin and a fingerstyle guitar tune — what happened when I stopped treating AI as a chat bot and started treating it as a collaborator.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --ink:#14161a; --body:#26303a; --muted:#6b7683; --rule:#e3e7ec;
+    --paper:#fdfcf9; --accent:#1e6f5c; --accent-soft:#eaf3f0;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#f2f4f7;--body:#c9d1d9;--muted:#8b95a1;--rule:#2a313a;--paper:#101317;--accent:#5fd0ae;--accent-soft:#16241f;}
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--body);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-size:19px; line-height:1.68; text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:43rem; margin:0 auto; padding:4.5rem 1.5rem 6rem}
+  header.masthead{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--muted); border-bottom:1px solid var(--rule);
+    padding-bottom:.9rem; margin-bottom:2.6rem;
+  }
+  header.masthead a{color:var(--muted); text-decoration:none}
+  .tags{display:flex; gap:.5rem; flex-wrap:wrap; margin:0 0 1.6rem}
+  .tag{
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:.7rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft);
+    padding:.3rem .6rem; border-radius:999px; text-decoration:none;
+  }
+  h1{
+    font-size:clamp(2.05rem,5vw,3.05rem); line-height:1.1; letter-spacing:-.02em;
+    color:var(--ink); margin:0 0 1rem; font-weight:600;
+  }
+  .standfirst{
+    font-size:1.22rem; line-height:1.5; color:var(--muted);
+    margin:0 0 1.6rem; font-style:italic;
+  }
+  .meta{
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:.82rem; color:var(--muted);
+    display:flex; gap:.7rem; align-items:center;
+    border-bottom:1px solid var(--rule); padding-bottom:1.8rem; margin-bottom:2.4rem;
+  }
+  .meta .dot{opacity:.5}
+  h2{
+    font-size:1.42rem; line-height:1.25; letter-spacing:-.01em; color:var(--ink);
+    margin:2.8rem 0 .9rem; font-weight:600;
+  }
+  p{margin:0 0 1.35rem}
+  p.lede::first-letter{
+    float:left; font-size:3.5rem; line-height:.86; padding:.08em .1em 0 0;
+    color:var(--accent); font-weight:600;
+  }
+  em{color:var(--ink)}
+  strong{color:var(--ink)}
+  .callout{
+    border-left:3px solid var(--accent); background:var(--accent-soft);
+    padding:1.1rem 1.3rem; margin:2rem 0; border-radius:0 6px 6px 0;
+    font-size:.98rem; line-height:1.6;
+  }
+  .callout p:last-child{margin-bottom:0}
+  footer{
+    margin-top:4rem; padding-top:1.6rem; border-top:1px solid var(--rule);
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:.82rem; color:var(--muted); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+  }
+  a{color:var(--accent)}
+  @media print{
+    body{font-size:11.5pt; background:#fff}
+    .wrap{padding:0; max-width:none}
+    header.masthead,footer{display:none}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="masthead">
+    <span>Notes &amp; Builds</span>
+    <span>1 January 2027</span>
+  </header>
+
+  <article>
+    <div class="tags">
+      <span class="tag">AI</span>
+      <span class="tag">Music</span>
+      <span class="tag">Building in public</span>
+    </div>
+
+    <h1>The Year I Stopped Waiting: Two Weeks of Building With AI</h1>
+
+    <p class="standfirst">A drum machine, a reverb plugin and a fingerstyle guitar tune — what happened when I stopped treating AI as a chat bot and started treating it as a collaborator.</p>
+
+    <div class="meta">
+      <span>Peter Stevens</span><span class="dot">·</span>
+      <span>~4 min read</span>
+    </div>
+
+    <p class="lede">Three weeks ago I would have told you I had a folder of ideas and no time. Not writer's block — engine block. The ideas were fine. It was the distance between the idea and the working thing that was the problem: the learning curve on the tools, the bit I didn't know how to do, the project that lives in a notes app forever.</p>
+
+    <p>So I changed the deal I'd made with myself. Instead of asking "can I learn how to build this?", I started asking "can I build this <em>this week</em>, with an AI sitting next to me?"</p>
+
+    <p>Two weeks later I had a synthesised drum machine installed on my Mac, a reverb plugin that Logic recognises as a real Audio Unit, and an original guitar tune written, tabbed and recorded. Here's what happened in between.</p>
+
+    <h2>The drum machine that never existed</h2>
+
+    <p>The first thing I made was <strong>Umbra Drums</strong> — a 12-voice drum machine in the spirit of the LinnDrum.</p>
+
+    <p>Not a sample player, not a clone. Every sound is synthesised from scratch: the kick is a sine wave with a fast pitch drop and a click transient, the snare is a couple of tones under band-passed noise, the hats are six detuned square oscillators plus noise through a steep high-pass. Twelve voices — kick, snare, rim, clap, closed and open hats, low and high toms, conga, cowbell, crash, cabasa — driving a 16-step sequencer with swing and accents.</p>
+
+    <p>My favourite control is one I asked for almost as a joke: <strong>Grit</strong>. At 0% it's clean and digital. Wind it up and it quantises to 8-bit and holds samples at 26 kHz, which is exactly where that early-80s grain lives. Being able to <em>design</em> a sound's imperfections — to say "make this worse on purpose, in this specific way" — was the first moment I realised I wasn't just outsourcing typing.</p>
+
+    <h2>The reverb that started in a browser tab</h2>
+
+    <p>Next was a reverb, and this one got genuinely out of hand.</p>
+
+    <p>It started as a web prototype: an audio worklet running an 8-line feedback delay network fed by four Schroeder allpasses. Then I decided it should be a real plugin. Same DSP, ported to C++ and wrapped with JUCE, and last week it passed <code>auval</code> — so it's sitting in Logic right now under <em>Audio Units → Umbra Audio → Umbra Reverb</em>.</p>
+
+    <p>Two things I like about how this one went. First, the architecture: a fast Walsh–Hadamard matrix mixing the eight delay lines means every line feeds every other line — maximally dense, exactly energy-preserving. I could not have derived that on my own in a month. But when I said I wanted a reverb that sounds lush without sounding muddy, I got handed the maths and a reason for it. Second, the speed from prototype to product: browser demo to installed VST3 is not supposed to be a weekend job.</p>
+
+    <h2>Not everything has to be software</h2>
+
+    <p>The third project wasn't code at all. It was a tune — an original fingerstyle piece called <em>Harbour Lights</em>, in DADGAD, 6/8 at about 63 beats per minute, written out as a full tab bar by bar and rendered to audio so I could hear it back.</p>
+
+    <p>This was the one that changed my mind about what this is all for. I've had melodies in my head that never made it onto a fretboard because composing, arranging and notating are three separate skills and I'm confident in about one and a half of them. Having the arrangement written down, and audio I could actually listen to and judge, closed a loop I'd been stuck in for years. Sometimes the tool isn't the point. The tune is the point.</p>
+
+    <h2>What actually surprised me</h2>
+
+    <p><strong>The bottleneck was never the code.</strong> It was knowing what I wanted. "Make me a drum machine" gets you a toy. "I want a LinnDrum in spirit but not a clone — synthesised voices, 16 steps, swing, accents, and a single knob that degrades the sound toward 8-bit at 26 kHz" gets you an instrument. The work is in the specificity.</p>
+
+    <p><strong>Taste still counts, and maybe more than before.</strong> I can't tell you how the Walsh–Hadamard matrix works from memory. I can tell you, instantly, when a reverb sounds wrong. Knowing what "right" sounds like turned out to be the part that got more valuable, not less.</p>
+
+    <p><strong>Shipping changes your standards.</strong> A web prototype that sounds lovely is a demo. A plugin that passes <code>auval</code> and shows up in Logic's plugin list is a product. The difference between those two things is small now, and it's unbelievably motivating.</p>
+
+    <p><strong>Small models are the quiet hero.</strong> Most of this ran on small local models — 9 and 12 billion parameters — with a cloud model brought in when a problem was genuinely hard. It's a lot less theatrical than the demo videos. It is also how I got real work done, on my own machine, with my own files.</p>
+
+    <h2>What I'm taking from it</h2>
+
+    <p>I'm not going to tell you AI makes everyone a musician or a plugin developer. I'm going to tell you the gap between <em>having a good idea</em> and <em>holding a working thing</em> has narrowed to something you can cross in an evening. That's new. That's the whole story.</p>
+
+    <p>The drum machine plays. The reverb is in my DAW. The tune is on my phone. And my folder of unfinished ideas is finally the right size to be a to-do list.</p>
+  </article>
+
+  <footer>
+    <span>© 2027 Peter Stevens</span>
+    <span>Built with Bionic on a Mac</span>
+  </footer>
+
+</main>
+</body>
+</html>
